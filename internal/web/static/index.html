@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Uptime Monitor</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <header class="top">
+    <div>
+      <p class="eyebrow">мониторинг</p>
+      <h1>Uptime Monitor</h1>
+    </div>
+    <p id="health" class="health">проверка…</p>
+  </header>
+
+  <main>
+    <section class="card">
+      <h2>Добавить сайт</h2>
+      <form id="add-form">
+        <label>
+          URL
+          <input id="url" name="url" type="url" placeholder="https://example.com" required>
+        </label>
+        <label>
+          Интервал, сек
+          <input id="interval" name="interval" type="number" min="1" value="30" required>
+        </label>
+        <button type="submit">Добавить</button>
+      </form>
+      <p id="form-error" class="error" hidden></p>
+    </section>
+
+    <section class="card">
+      <div class="section-head">
+        <h2>Сайты</h2>
+        <button type="button" id="refresh" class="ghost">Обновить</button>
+      </div>
+      <p id="empty" class="muted" hidden>Пока нет сайтов. Добавь первый URL выше.</p>
+      <div class="table-wrap">
+        <table id="sites-table" hidden>
+          <thead>
+            <tr>
+              <th>Статус</th>
+              <th>URL</th>
+              <th>Интервал</th>
+              <th>Последняя проверка</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody id="sites-body"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="card" id="history-card" hidden>
+      <div class="section-head">
+        <h2 id="history-title">История проверок</h2>
+        <button type="button" id="close-history" class="ghost">Закрыть</button>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Время</th>
+              <th>Результат</th>
+              <th>Код</th>
+              <th>Задержка</th>
+              <th>Ошибка</th>
+            </tr>
+          </thead>
+          <tbody id="history-body"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
